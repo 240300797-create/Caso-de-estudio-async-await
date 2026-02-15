@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Página de Febe Galván</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #74ebd5 0%, #ACB6E5 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 0;
+      padding: 20px;
+    }
+    .contenedor {
+      text-align: center;
+      background: white;
+      padding: 40px;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+      width: 100%;
+      max-width: 550px;
+    }
+    h1 {
+      color: #333;
+      margin-bottom: 20px;
+    }
+    button {
+      padding: 12px 24px;
+      font-size: 16px;
+      font-weight: bold;
+      color: white;
+      background: #4CAF50;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.3s, transform 0.2s;
+      margin: 10px;
+    }
+    button:hover {
+      background: #45a049;
+      transform: scale(1.05);
+    }
+    #resultado {
+      margin-top: 20px;
+      text-align: left;
+      font-size: 15px;
+      color: #444;
+      border-top: 1px solid #eee;
+      padding-top: 15px;
+      max-height: 450px;
+      overflow-y: auto;
+    }
+    .zapato-card {
+      background: #f9f9f9;
+      margin-bottom: 15px;
+      padding: 15px;
+      border-radius: 8px;
+      border-left: 5px solid #4CAF50;
+    }
+    .mensaje {
+      font-family: monospace;
+      color: #2e7d32;
+      margin: 5px 0;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="contenedor">
+    <h1>Febe Antonia Lira Galván</h1>
+    
+    <button id="btnEjercicio1">Ejercicio 1</button>
+    <button id="btnEjercicio2">Ejercicio 2</button>
+
+    <div id="resultado"></div>
+  </div>
+
+  <script>
+    const areaResultado = document.getElementById("resultado");
+    const boton1 = document.getElementById("btnEjercicio1");
+    const boton2 = document.getElementById("btnEjercicio2");
+
+    //ej 1
+    function esperar(ms) {
+        return new Promise(resolve => setTimeout(resolve, ms));
+    }
+
+    async function ejecutarPrograma() {
+        areaResultado.innerHTML = "";
+        const p1 = document.createElement("p");
+        p1.className = "mensaje";
+        p1.textContent = "> Inicio del programa";
+        areaResultado.appendChild(p1);
+
+        const p2 = document.createElement("p");
+        p2.className = "mensaje";
+        p2.textContent = "> Fin del programa (¿o no?)";
+        areaResultado.appendChild(p2);
+
+        await esperar(2000);
+
+        const p3 = document.createElement("p");
+        p3.className = "mensaje";
+        p3.textContent = "> Este es el callback ejecutándose 2 segundos después";
+        areaResultado.appendChild(p3);
+    }
+
+   
+    async function obtenerZapatos() {
+        areaResultado.innerHTML = "<strong>Cargando catálogo de calzado...</strong><br>";
+        
+        
+        await esperar(800);
+
+       
+        const zapatos = [
+            { modelo: "Nike Air Max", precio: "$120", color: "Blanco/Azul" },
+            { modelo: "Adidas Superstar", precio: "$90", color: "Negro/Blanco" },
+            { modelo: "Puma Suede", precio: "$80", color: "Rojo" },
+            { modelo: "Reebok Classic", precio: "$75", color: "Gris" },
+            { modelo: "Converse Chuck Taylor", precio: "$60", color: "Azul Marino" },
+            { modelo: "Vans Old Skool", precio: "$65", color: "Negro" },
+            { modelo: "New Balance 574", precio: "$110", color: "Verde Olivo" }
+        ];
+
+        let htmlZapatos = "";
+        zapatos.forEach(z => {
+            htmlZapatos += `
+                <div class="zapato-card">
+                    <strong>Modelo:</strong> ${z.modelo}<br>
+                    <strong>Precio:</strong> ${z.precio} | <strong>Color:</strong> ${z.color}
+                </div>
+            `;
+        });
+
+        areaResultado.innerHTML = htmlZapatos;
+    }
+
+    // Eventos
+    boton1.addEventListener("click", ejecutarPrograma);
+    boton2.addEventListener("click", obtenerZapatos);
+
+  </script>
+
+</body>
+</html>
